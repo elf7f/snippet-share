@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>snippet-share</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<main class="container">
+    <a href="/">← Create new snippet</a>
+
+    <div th:if="${expired}" class="card error">
+        <h2>This snippet has expired</h2>
+        <p>It is no longer available via API.</p>
+    </div>
+
+    <section class="card">
+        <h1 th:text="${snippet.title != null ? snippet.title : 'Untitled Snippet'}">Snippet Title</h1>
+        <p>
+            <span class="badge" th:text="${snippet.language}">text</span>
+            <span class="meta">Views: <strong th:text="${snippet.viewCount}">0</strong></span>
+        </p>
+        <p class="meta">Created at: <span th:text="${snippet.createdAt}">2026-03-06T10:00:00</span></p>
+        <p class="meta" th:if="${snippet.expiresAt != null}">Expires at: <span th:text="${snippet.expiresAt}">2026-03-07T10:00:00</span></p>
+        <p class="meta" th:if="${snippet.expiresAt == null}">Expires at: never</p>
+        <pre class="content" th:text="${snippet.content}">Snippet content...</pre>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: snippet-share
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/snippet_share}
+    username: ${DB_USER:snippet}
+    password: ${DB_PASSWORD:snippet}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
